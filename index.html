@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jango Studios · Solitär Klassik</title>
+<link rel="icon" href="img/Icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6eb;color:#073e34;font:17px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+header,article,footer,section{width:min(1100px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:20px 0;gap:12px;font-size:15px;flex-wrap:wrap}
+b{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.7px}
+b img{border-radius:11px;width:42px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+main{background:radial-gradient(ellipse at 74% 40%,#16785e,transparent 58%),linear-gradient(125deg,#032f29,#075044);color:#fff9e9;overflow:hidden}
+section{padding:52px 0;gap:40px}
+aside{max-width:510px;z-index:1}
+small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+main small,i{color:#f4cf83}
+h1,h2{font:normal clamp(78px,9vw,126px)/.93 Georgia,serif;letter-spacing:-.055em;margin:28px 0}
+i{font-style:italic}
+aside p{font-size:clamp(18px,2vw,22px);max-width:420px;color:#e3f0e9}
+aside div{font-size:14px}
+aside a{display:inline-block;border-radius:32px;background:#ffda8c;color:#073e34;padding:13px 24px;text-decoration:none;font-weight:bold;margin:10px 0}
+aside a:hover{background:#ffebb9}
+figure{margin:0;width:45%;position:relative;text-align:center;isolation:isolate}
+figure:before,figure:after{content:"";position:absolute;inset:5% -25%;border:1px solid #ffdc9045;border-radius:50%;transform:rotate(-38deg);z-index:-1}
+figure:after{inset:8% -22%}
+figure img{display:block;width:min(278px,90%);margin:auto;border-radius:34px;border:8px solid #101e21;box-shadow:0 0 0 2px #8da099,0 22px 45px #001c1e75}
+figcaption{display:inline-flex;margin-top:26px;padding:4px;border-radius:28px;background:#002a25}
+button{color:white;background:transparent;font:600 14px system-ui;cursor:pointer;border:none;padding:9px 16px;border-radius:22px}
+button[aria-pressed=true]{background:#faf6eb;color:#073e34}
+article{padding:68px 0;gap:50px}
+h2{font-size:clamp(38px,4vw,56px);line-height:1.04;margin:12px 0}
+article p{max-width:520px}
+footer{border-top:1px solid #073e3430;padding-bottom:32px}
+@media(max-width:760px){section,article{display:block;padding:36px 0}figure{width:100%;margin-top:32px}aside{margin:auto;text-align:center}aside p{margin:22px auto}h1{font-size:clamp(50px,13vw,84px)}br{display:none}b{font-size:17px;gap:6px}b img{width:32px}nav{gap:12px}header{font-size:13px;gap:8px}article p{max-width:none}}
+</style>
+<header><b><img alt="" src="img/Icon.png">Jango Studios</b><nav><a href="datenschutz.html">Datenschutz</a><a href="mailto:studiosjango@gmail.com">Kontakt ↗</a></nav></header>
+<main><section><aside>
+<small>♠ &nbsp; Klondike für Android</small>
+<h1>Solitär <br><i>Klassik</i></h1>
+<p>Eine Runde in Ruhe spielen. Ohne Werbung, ohne Anmeldung und auch offline.</p>
+<a href="mailto:studiosjango@gmail.com?subject=Solit%C3%A4r%20Klassik%20testen">Beim Test mitmachen ↗</a>
+<div>Google Play · In Vorbereitung</div>
+</aside>
+<figure><img id="shot" src="img/Partie.png" alt="Eine Solitärpartie auf grünem Filz">
+<figcaption><button aria-pressed="true">Partie</button><button aria-pressed="false">Tipp</button><button aria-pressed="false">Designs</button></figcaption></figure>
+</section></main>
+<article><div><small>Die Idee dahinter</small><h2>Für meine Oma.</h2></div>
+<div><p>Meine Oma spielt gern Solitär. Nach einer Runde musste sie oft erst herausfinden, wie sie eine Anzeige wieder schließen kann. Also habe ich ihr ein Spiel gebaut, bei dem sie einfach die nächste Runde starten kann.</p>
+<p>Du ziehst eine oder drei Karten, wählst Tisch und Kartenrücken und bekommst auf Wunsch einen Tipp. Spielstand und Statistik bleiben auf deinem Gerät.</p></div></article>
+<footer>© Jango Studios <a href="mailto:studiosjango@gmail.com">studiosjango@gmail.com</a><a href="datenschutz.html">Datenschutzerklärung</a></footer>
+<script>
+const shot=document.querySelector('#shot'), buttons=document.querySelectorAll('button');
+const slides=[[shot.src,shot.alt],['img/Hilfe.png','Ein Tipp markiert den nächsten Zug in Gold'],['img/Auswahl.png','Auswahl für Tischfarbe, Kartenrücken und Sprache']];
+buttons.forEach((button,index)=>button.onclick=()=>{
+ [shot.src,shot.alt]=slides[index];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+});
+</script></html>
